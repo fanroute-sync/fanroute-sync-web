@@ -6,7 +6,7 @@ import { envelope } from '@/lib/api/response';
 const day = z.object({ id: z.number(), date: z.iso.date(), concertDay: z.boolean() });
 const summary = z.object({ tripPlanId: z.number(), concertId: z.number().nullable().optional(), concertTitle: z.string().nullable().optional(), arrivalAt: z.string(), departureAt: z.string() });
 const detail = summary.extend({ itineraryDays: z.array(day) });
-const item = z.object({ id: z.number(), sortOrder: z.number(), scheduledTime: z.string().nullable().optional(), type: z.enum(['CONCERT', 'PLACE', 'CUSTOM']), title: z.string(), durationMinutes: z.number().nullable().optional(), placeId: z.number().nullable().optional(), concertId: z.number().nullable().optional(), fixed: z.boolean() });
+const item = z.object({ id: z.number(), sortOrder: z.number(), scheduledTime: z.string().nullable().optional(), type: z.enum(['CONCERT', 'PLACE', 'CUSTOM']), title: z.string(), durationMinutes: z.number().nullable().optional(), placeId: z.number().nullable().optional(), concertId: z.number().nullable().optional(), latitude: z.number().nullable().optional(), longitude: z.number().nullable().optional(), fixed: z.boolean() });
 const dayDetail = z.object({ itineraryDayId: z.number(), date: z.iso.date(), concertDay: z.boolean(), items: z.array(item) });
 const createdTrip = z.object({ tripPlanId: z.number(), concertId: z.number().nullable().optional(), arrivalAt: z.string(), departureAt: z.string(), itineraryDays: z.array(day) });
 const accommodation = z.object({ accommodationId: z.number(), placeId: z.number().nullable(), nameOrAddress: z.string(), latitude: z.number().nullable(), longitude: z.number().nullable(), checkinDate: z.iso.date(), checkoutDate: z.iso.date() });
