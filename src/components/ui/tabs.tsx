@@ -33,7 +33,7 @@ export function Tabs<T extends string>({ items, value, onValueChange, ariaLabel,
             disabled={item.disabled}
             onClick={() => onValueChange(item.value)}
             className={cn(
-              'min-h-11 flex-1 border-b-2 px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 disabled:opacity-40',
+              'min-h-11 flex-1 cursor-pointer border-b-2 px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 disabled:cursor-not-allowed disabled:opacity-40',
               selected ? 'border-violet-600 text-violet-700' : 'border-transparent text-gray-500 hover:text-gray-800'
             )}
           >
