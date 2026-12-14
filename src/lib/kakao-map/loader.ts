@@ -4,7 +4,7 @@ let kakaoMapsPromise: Promise<typeof window.kakao.maps> | null = null;
 
 function waitForKakaoMapsReady(): Promise<typeof window.kakao.maps> {
   return new Promise((resolve, reject) => {
-    if (!window.kakao?.maps?.load) {
+    if (typeof window.kakao?.maps?.load !== 'function') {
       reject(new Error('KAKAO_MAP_SDK_UNAVAILABLE'));
       return;
     }
@@ -25,7 +25,7 @@ export function loadKakaoMapSdk(
     return Promise.reject(new Error('KAKAO_MAP_CLIENT_ONLY'));
   }
 
-  if (window.kakao?.maps?.load) {
+  if (typeof window.kakao?.maps?.load === 'function') {
     return waitForKakaoMapsReady();
   }
 
